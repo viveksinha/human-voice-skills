@@ -1,11 +1,10 @@
 # human-voice-skills
 
-Three Claude skills for writing that reads like a person wrote it.
+Two Claude skills for writing that reads like a person wrote it.
 
 | Skill | Use it for |
 |-------|------------|
-| `human-voice` | Drafting or rewriting Slack messages, emails, speaker notes, docs and posts. Covers nine tells of AI writing, channel presets, a rewrite pass and an 11-check scorecard. Allows lowercase in chat. |
-| `human-voice-sentence-case` | The same rules, but always normal sentence case. |
+| `human-voice` | Drafting or rewriting articles, blog posts, emails, chat messages, docs and speaker notes. Covers nine tells of AI writing, channel presets, a rewrite pass and an 11-check scorecard. Sentence case by default; lowercase in chat if you ask for it. |
 | `message-rephraser` | Rewriting a draft message for a specific tone or audience while keeping every fact intact. |
 
 ## Layout
@@ -13,7 +12,6 @@ Three Claude skills for writing that reads like a person wrote it.
 ```
 skills/
 ├── human-voice/SKILL.md
-├── human-voice-sentence-case/SKILL.md
 └── message-rephraser/SKILL.md
 ```
 
@@ -28,6 +26,20 @@ cp -R human-voice-skills/skills/* ~/.claude/skills/
 ```
 
 To use them in one project only, copy them into that project's `.claude/skills/` instead.
+
+## VS Code
+
+The Claude Code extension shares its setup with the CLI, so the install steps above cover it. Type `/` in the extension to see the skills listed.
+
+VS Code's own agent chat reads the same `SKILL.md` format. The folder depends on which agent you run:
+
+| Agent | Project folder | Personal folder |
+|-------|----------------|-----------------|
+| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` |
+| Claude | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+
+These paths come from the [VS Code Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference), checked on 2026-12-01.
 
 ## Source
 
