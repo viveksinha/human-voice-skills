@@ -4,7 +4,7 @@ Two Claude skills for writing that reads like a person wrote it.
 
 | Skill | Use it for |
 |-------|------------|
-| `human-voice` | Drafting or rewriting articles, blog posts, emails, chat messages, docs and speaker notes. Covers nine tells of AI writing, channel presets, a rewrite pass and an 11-check scorecard. Sentence case by default; lowercase in chat if you ask for it. |
+| `human-voice` | Drafting or rewriting articles, blog posts, emails, chat messages, docs and speaker notes. Covers nine tells of AI writing, channel presets, a rewrite pass and an 11-check scorecard. Sentence case by default; lowercase only if you ask for it. |
 | `message-rephraser` | Rewriting a draft message for a specific tone or audience while keeping every fact intact. |
 
 ## Layout

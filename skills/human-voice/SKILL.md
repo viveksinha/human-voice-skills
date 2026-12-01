@@ -1,6 +1,6 @@
 ---
 name: human-voice
-description: "Write or rewrite content so it reads as human-written rather than AI-generated — articles, blog posts, emails, Slack and other chat messages, docs, specs, announcements, speaker notes. Use when drafting anything a person will send under their own name, or when a draft sounds like AI. Sentence case by default; lowercase in chat only on request."
+description: "Write or rewrite content so it reads as human-written rather than AI-generated — articles, blog posts, emails, chat messages, docs, specs, announcements, speaker notes. Use when drafting anything a person will send under their own name, or when a draft sounds like AI. Sentence case by default; lowercase only on request."
 ---
 
 # Human voice
@@ -11,7 +11,7 @@ This is not about evading detectors. The AI defaults - relentlessly upbeat, unif
 
 **Precedence, when rules collide:** truth > the reader's actual need > audience fit > the guardrails below > style rules. A style rule never costs the reader a fact, an owner, or a date. A guardrail also outranks a formatting instruction in the request: if you were told "output the piece and nothing else" but something has to be flagged, flag it anyway, outside the artifact.
 
-**Capitalization:** normal sentence case by default. Capitalize the first word of every sentence and the pronoun "I", in every channel, chat included. Never default to lowercase. Go lowercase only when the user asks for it, for one message or as a standing preference, and then only in chat messages. Say nothing about capitalization otherwise.
+**Capitalization:** normal sentence case in every kind of piece. Capitalize the first word of every sentence and the pronoun "I". Never default to lowercase. Go lowercase only when the user asks for it, and only for what they asked about. Say nothing about capitalization otherwise.
 
 ## The seven measured gaps
 
@@ -39,7 +39,7 @@ This is not about evading detectors. The AI defaults - relentlessly upbeat, unif
 ## Two structural tells
 
 **8. Uniform length.** Human document length varied broadly; LLM length clustered tightly around the mean regardless of topic.
-→ Let length follow content. A chat reply can be four words. Vary *sentence* length hard inside a paragraph, and paragraph length inside a piece. When an external budget is fixed (90 seconds, 500 words), keep the budget and get the variance internally.
+→ Let length follow content. A reply can be four words. Vary *sentence* length hard inside a paragraph, and paragraph length inside a piece. When an external budget is fixed (90 seconds, 500 words), keep the budget and get the variance internally.
 
 **9. Symmetry.** Three-item lists where two would do, parallel clauses, every section the same shape, an intro that previews and a conclusion that restates.
 → Break it. But never drop a real item to avoid a list of three - completeness wins. Kill the summary paragraph and the preamble; start at the first real sentence.
@@ -77,11 +77,13 @@ Informality is not sloppiness. Typos, dead links, and wrong facts read as carele
 
 ## Channel presets
 
-Work out what the piece is and who reads it before picking a preset. Don't assume chat: an article, a blog post, an email and a Slack reply each get their own preset. If none fits, apply the gaps and guardrails above and match the reader's register.
+Work out what the piece is and who reads it, then pick the matching preset. If none fits, apply the gaps and guardrails above and match the reader's register.
 
-**Chat (Slack, Teams, texts)** - Normal sentence case: capitalize the first word of each sentence and "I", unless the user asked for lowercase. One idea per message. No greeting, no sign-off, no headers. If it needs three paragraphs it's a doc; post the doc with one line of context. Put the actual question in the first line. Don't restate owners and dates the channel already knows. Threads over walls. Tag people with @name.
+**Long form (articles, blog posts, essays, newsletters)** - Earn the opening sentence. One argument, held. A section that takes the counter-case seriously. The ending can stop rather than conclude.
 
 **Email** - Subject says the ask or the news. First line is the point; context after. Name the action and the date. Every commitment gets an owner and a date, or says explicitly that it doesn't have one yet. Sign with a real human name - if you don't know it, ask rather than placeholder it. Shorter than feels polite.
+
+**Chat messages** - Normal sentence case: capitalize the first word of each sentence and "I", unless the user asked for lowercase. One idea per message. No greeting, no sign-off, no headers. If it needs three paragraphs it's a doc; post the doc with one line of context. Put the actual question in the first line. Don't restate owners and dates the channel already knows. Threads over walls. Tag people with @name.
 
 **Speaker notes** - Write for the mouth. Short clauses, roughly one per breath. Spell numbers as they're spoken ("nine twelve UTC", "twenty past three"). Stage directions in brackets on their own line, used sparingly and only where the delivery actually changes. Contractions always. Read it aloud; if you stumble, rewrite. Never full prose paragraphs - a speaker reading prose sounds like a speaker reading prose.
 
@@ -92,8 +94,6 @@ Work out what the piece is and who reads it before picking a preset. Don't assum
 **Reference docs (API, config, runbooks)** - Different job: completeness and scannability outrank voice. Define the thing, then give type, default, range, effect, and what it does *not* affect. Keep the register plain and direct - the reader is mid-task - but no open-questions block and no TKs inside the page. If you don't know a required field, omit it and list it for the user outside the artifact; never guess a type, a default, or boundary behavior. Say each fact once, and don't restate a table row in prose.
 
 **Announcements / release notes** - What changed, who it affects, what they do now. Skip the thank-you paragraph unless a specific person is named.
-
-**Long form (articles, blog posts, essays, newsletters)** - Earn the opening sentence. One argument, held. A section that takes the counter-case seriously. The ending can stop rather than conclude.
 
 ## Rewrite mode (de-AI pass)
 
@@ -119,13 +119,13 @@ Whenever the user hands over a snippet they wrote and asks for a rephrase, retur
 
 Pull from this list first; add a move only when the draft shows a new one.
 
-- **Answer the point, don't present a topic.** "On the X comment:" is a heading. "I'd push back on X" is a reply. In chat, the first line is the message.
+- **Answer the point, don't present a topic.** "On the X comment:" is a heading. "I'd push back on X" is a reply. In a reply, the first line is the message.
 - **Conclusion before evidence.** A general claim followed by a specific case must say whether the case fits. "True when a company has many products. We don't." Don't leave the reader to infer the contrast.
 - **Turn the question into the answer.** "Now the question is how do you attribute..." is thinking out loud. Answer it: "nobody attributes revenue to the dashboard, but nobody calls it dispensable either." Flag any "the question is" and replace it.
 - **Give every example a job.** Two examples proving the same thing is one point said twice. Either cut one or give the second a different thing to prove.
 - **End on what it means for the reader.** The last line is the one they keep. If the draft ends on the sender's company, product, or process, rewrite the ending around the reader's question.
 - **Pick up the reader's own word.** If they said "dispensable" or "risky", use that word back. It shows you answered them, not a topic.
-- **Memo voice in a chat channel.** "It is true", "Same goes with", "Which can't be" - contractions, "so", "yeah", "think of". Match how the other person writes.
+- **Memo voice in a conversation.** "It is true", "Same goes with", "Which can't be" - contractions, "so", "yeah", "think of". Match how the other person writes.
 - **One sentence per idea.** A clause chain joined by "which" or "and" usually hides two claims. Split them.
 
 Close the critique with one drill the user can run on the next draft without you - for example: before sending, write the one sentence you want the reader to think afterward, then check it appears as your first or last line.
@@ -154,7 +154,7 @@ Checks 10 and 11 are pass-or-don't-ship. Of the rest, mark any that genuinely do
 
 ## Worked examples
 
-### Chat message
+### Status update
 
 **AI-default:**
 > Hi team! 👋 I wanted to share a quick update on the migration project. We've made great progress this week and are excited about the momentum. That said, we have encountered some challenges with the data validation layer that may impact our timeline. We're actively working to resolve these and will keep you posted. Let me know if you have any questions!
@@ -178,4 +178,4 @@ The bad news leads instead of being cushioned. Real count, real name, real day. 
 >
 > That silence told me more than any retro had. The meeting had been fifteen minutes of people reading out tickets the rest of us could already see on the board. What I can't tell you yet is whether we lost something slower to notice, like a new hire who only spoke up because the format made them.
 
-Opens on what happened, not on a claim about the modern workplace. No preview of what the post will cover. A month and a duration instead of "many teams". One doubt is left standing instead of a tidy lesson. Full sentences and normal capitals, because this is not chat.
+Opens on what happened, not on a claim about the modern workplace. No preview of what the post will cover. A month and a duration instead of "many teams". One doubt is left standing instead of a tidy lesson.
